@@ -1,0 +1,20 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f9fc;
+  color: #17344f;
+}
+
+main {
+  max-width: 760px;
+  margin: 48px auto;
+  padding: 24px;
+}
+
+h1 {
+  color: #087ea4;
+}
+
+li {
+  padding: 8px 0;
+}
