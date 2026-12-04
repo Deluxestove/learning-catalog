@@ -1,19 +1,30 @@
 import type { LearningResource } from './models/learning-resource';
-import { summarizeResources } from './utils/summarize-resources';
+import type { ResourceSummary } from './utils/summarize-resources';
+import { createResourceItem } from './ui/create-resource-item';
 
-export function renderCatalog(items: LearningResource[]): string {
-  const summary = summarizeResources(items);
-  const rows = items
-    .map(
-      item =>
-        `<li>${item.title}: ${item.durationMinutes} хв, ` +
-        `${item.completed ? 'завершено' : 'у процесі'}</li>`
-    )
-    .join('');
+export function renderCatalog(
+  container: HTMLElement,
+  resources: readonly LearningResource[],
+  summary: ResourceSummary,
+  onSelect: (item: LearningResource) => void,
+): void {
+  const totals = document.createElement('p');
+  totals.className = 'summary';
+  totals.textContent =
+    `Ресурсів: ${summary.count}. ` +
+    `Загалом: ${summary.totalMinutes} хв. ` +
+    `Залишилося: ${summary.remainingMinutes} хв.`;
 
-  return `<h1>Learning Catalog</h1>
-<p>Ресурсів: ${summary.count}</p>
-<p>Тривалість: ${summary.totalMinutes} хв</p>
-<p>Завершено: ${summary.completedCount}</p>
-<ul>${rows}</ul>`;
+  const list = document.createElement('ul');
+  for (const resource of resources) {
+    list.append(createResourceItem(resource, onSelect));
+  }
+
+  const emptyMessage = document.createElement('p');
+  emptyMessage.textContent = 'За заданими умовами ресурсів немає.';
+
+  container.replaceChildren(
+    totals,
+    resources.length > 0 ? list : emptyMessage,
+  );
 }
